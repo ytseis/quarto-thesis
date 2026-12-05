@@ -1,0 +1,63 @@
+# 体裁などの設定
+# _extension/quarto-thesis/_extension.ymlにもその他の設定項目がある
+
+project:
+  type: book
+  post-render:
+    - python3 _extensions/quarto-thesis/docx/layout.py
+
+format:
+  quarto-thesis-html:
+    toc-expand: 2
+  quarto-thesis-docx:
+    crossref:
+      title-delim: "."
+  quarto-thesis-typst: default
+  # Typst記法を使う場合は、上の行を次の設定に置き換える。
+  # quarto-thesis-typst:
+  #   filters:
+  #     - typst-render
+  #   extensions:
+  #     typst-render:
+  #       math: typst
+# thesis-typst-math: true
+
+metadata-files:
+  - _metadata.yml
+
+lang: ja # 文章全体の言語
+
+book:
+  output-file: thesis # 出力ファイル名
+  downloads: [pdf, docx]
+  chapters:
+    - index.qmd
+    - chapters/abstract.qmd
+    - chapters/acknowledgment.qmd
+    - chapters/introduction.qmd
+    - chapters/how-to-use.qmd
+    - chapters/references.qmd
+  # 付録が不要な場合は以下をコメントアウト
+  appendices:
+    - chapters/appendix.qmd
+
+bibliography: references.bib
+# csl: american-geophysical-union.csl
+link-citations: true # 引用のハイパーリンクの有無
+link: blue # PDFのハイパーリンクの色。色が不要な場合は`black`を指定する。
+
+fonts:
+  main: # 本文のフォント
+    ja: Noto Serif JP
+    en: Noto Serif JP
+  heading: # 見出しのフォント
+    ja: Noto Sans JP
+    en: Noto Sans JP
+
+caption:
+  figure:
+    width: 80% # 図のキャプションの幅
+    align: left # 図のキャプションの位置
+  table:
+    width: auto # 表のキャプションの幅
+    align: center # 表のキャプションの位置

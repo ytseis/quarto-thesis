@@ -1,0 +1,4 @@
+# 謝辞 {#acknowledgment .unnumbered}
+
+本テンプレートの作成にあたり、OpenAIのCodexを使用させていただきました。
+

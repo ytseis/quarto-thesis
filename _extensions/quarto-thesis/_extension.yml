@@ -1,0 +1,95 @@
+title: Quarto Thesis
+author: ytseis
+version: 0.1.0
+quarto-required: ">=1.11.0"
+contributes:
+  formats:
+    typst:
+      filters:
+        - filters/remove-softbreaks.lua
+        - path: filters/caption-layout.lua
+          at: pre-render
+        - path: filters/si-units.lua
+          at: pre-quarto
+        - path: filters/localized-headings.lua
+          at: pre-quarto
+        - path: filters/orange-book.lua
+          at: post-quarto
+        - path: filters/thesis-layout.lua
+          at: pre-render
+        - filters/inside-cover.lua
+        - filters/fonts-en-ja.lua
+      template-partials:
+        - numbering.typ
+        - typst-show.typ
+      format-resources:
+        - typst
+      citeproc: true
+      number-section: true
+      # You can override the following settings in `_quarto.yml`
+      # paper
+      papersize: a4
+      margin:
+        x: 2.5cm # left/right margin
+        y: 2.5cm # top/bottom margin
+      margin-above-chapter: 4em # margin above chapter title
+      margin-below-chapter: 40pt # margin below chapter title
+      section-numbering: 1.1.1 # section numbering style e.g., 1.1.a
+      # paragraph
+      leading: 0.8em # line spacing
+      spacing: 0.8em # paragraph spacing
+      font-size:
+        main: 11pt
+        title: 20pt # chapter title
+        section: 16pt
+        subsection: 14pt
+      # table of contents
+      toc: true
+      toc-depth: 3
+      # caption of figures and tables
+      caption:
+        figure:
+          width: auto # figure caption width
+          align: left # figure caption alignment
+        table:
+          width: auto # table caption width
+          align: left # table caption alignment
+    html:
+      filters:
+        - path: filters/typst-source-math.lua
+          at: pre-quarto
+        - path: filters/caption-layout.lua
+          at: pre-render
+        - path: filters/si-units.lua
+          at: pre-quarto
+        - filters/remove-softbreaks.lua
+        - filters/punctuation.lua # converts 、。 to ．．
+        - path: filters/localized-headings.lua
+          at: pre-quarto
+      theme:
+        light: cosmo
+        dark: darkly
+      toc: true
+      css: styles.css # en/ja spacing
+    docx:
+      reference-doc: docx/reference.docx
+      template: docx/book.openxml
+      filters:
+        - path: filters/typst-source-math.lua
+          at: pre-quarto
+        - filters/remove-softbreaks.lua
+        - path: filters/caption-layout.lua
+          at: pre-render
+        - path: filters/si-units.lua
+          at: pre-quarto
+        - path: filters/localized-headings.lua
+          at: pre-quarto
+        - path: filters/docx-book.lua
+          at: pre-render
+        - path: filters/docx-floats.lua
+          at: post-render
+      citeproc: true
+      toc: true
+      number-sections: true
+      crossref:
+        chapters: true

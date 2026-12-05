@@ -1,0 +1,9 @@
+#let text-size = 11pt
+#let page-margins = (x: 2.5cm, y: 2.5cm)
+#let title-size = 20pt
+#let section-size = 16pt
+#let subsection-size = 14pt
+#let chapter-above = 4em
+#let chapter-below = 40pt
+#let weight-main = "regular"
+#let weight-heading = "bold"

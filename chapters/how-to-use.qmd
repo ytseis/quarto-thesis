@@ -1,0 +1,503 @@
+# 本テンプレートの使い方
+
+## 本テンプレートの概要
+
+### 実行環境
+
+本テンプレートは、以下の環境での動作が確認されている。
+
+- Ubuntu 24.04.5 LTS
+- Quarto 1.11.9
+- Typst 0.15.1
+- Python 3.12.3
+
+これらは以下のコマンドで確認できる。
+
+```sh
+quarto --version
+quarto typst --version
+python3 --version
+```
+
+Quartoの導入方法は[公式サイト](https://quarto.org/docs/get-started/)を参照されたい。
+Linuxの場合は
+```sh
+dpkg --print-architecture
+```
+が`amd64`の場合は`quarto-1.11.9-linux-amd64.deb`、`arm64`の場合は`quarto-1.11.9-linux-arm64.deb`をダウンロードし、ファイルのあるディレクトリで次を実行する。
+
+```sh
+sudo apt install ./quarto-1.11.9-linux-amd64.deb
+# あるいは
+# sudo apt install ./quarto-1.11.9-linux-arm64.deb
+
+# versionの確認
+quarto --version
+quarto typst --version
+```
+
+### ディレクトリ構成
+
+本テンプレートは[Quarto](https://quarto.org/)を用いて、テキストファイルからHTMLやPDF、DOCX形式で学位論文を出力するテンプレートである。
+ファイルの構成やフォントの設定は`_quarto.yml`などの[YAML](https://yaml.org/)形式のファイルで指定し、本文は`chapters/introduction.qmd`などの[Quarto Markdown](https://quarto.org/docs/authoring/markdown-basics.html)形式のファイルで記述する。
+本テンプレートの構成を @tbl-structure に示す。
+
+::: {.list-table aligns="l,l"}
+
+本テンプレートの構成。 {#tbl-structure}
+
+- - ファイル・ディレクトリ
+  - 役割
+
+- - `_quarto.yml`
+  - 構成や体裁の設定
+
+- - `_metadata.yml`
+  - 中表紙の設定
+
+- - `index.qmd`
+  - Preface (`#preface`)
+
+- - `chapters/abstract.qmd`
+  - 要旨 (`#abstract`)
+
+- - `chapters/acknowledgment.qmd`
+  - 謝辞 (`#acknowledgment`)
+
+- - `chapters/introduction.qmd`
+  - 本文（第1章）
+
+- - `chapters/how-to-use.qmd`
+  - 本文（第2章）
+
+- - `chapters/appendix.qmd`
+  - 付録 (`#sec-supplement`)
+
+- - `chapters/references.qmd`
+  - 参考文献（`#references`）
+
+- - `references.bib`
+  - 文献データ（BibTeX形式）
+
+- - `_extensions/quarto-thesis/`
+  - テンプレートの本体
+
+- - `_book/`
+  - 出力ディレクトリ
+
+:::
+
+### レンダリング
+
+本テンプレートは、HTML、PDF、DOCX形式の出力に対応している。
+以下のコマンドを実行することで、全形式を一度に出力できる。
+出力は`_book/`に`index.html`、`thesis.pdf`、`thesis.docx`として生成される。
+
+```sh
+quarto render
+```
+
+`render`に`--to`オプションを使用することで、出力形式を指定できる。
+
+```sh
+quarto render --to quarto-thesis-html
+quarto render --to quarto-thesis-typst
+quarto render --to quarto-thesis-docx
+```
+
+`quarto preview`を使用すると、HTML形式でのリアルタイムプレビューが可能である。
+HTMLでは、`/`キーを押すことで文書内での検索が可能である。
+また、左上のボタンからPDFおよびDOCXのダウンロードと、HTMLでのライトモードとダークモードの切り替えが可能である。
+
+{{<pagebreak>}}
+
+## 執筆の方法
+
+### 中表紙の設定
+
+PDFとWordの中表紙は、`_metadata.yml`の`inside-cover`に記入した情報から生成される。
+`inside-cover.language`には、@tbl-cover-language のいずれかを指定する。この設定は中表紙の言語と配置を選ぶものであり、本文の言語は`_quarto.yml`の`lang`で指定する。
+
+::: {.list-table}
+
+- - `language`
+  - タイトル
+  - 著者
+  - 所属・審査委員
+  - 提出年
+
+- - `ja`
+  - 和文
+  - 和文
+  - 和文
+  - 和暦
+
+- - `enja`
+  - 英文
+  - 英文と和文
+  - 和文
+  - 西暦と和暦
+
+- - `enen`
+  - 英文
+  - 英文と和文
+  - 英文
+  - 西暦
+
+中表紙の形式ごとに表示する情報。どの形式でも和文・英文の題目を併記する。 {#tbl-cover-language}
+
+:::
+
+`inside-cover`の各項目の書き方を @tbl-cover-metadata に示す。題目と所属を複数行にする場合は、YAMLのリストに1行ずつ記入する。
+
+::: {.list-table aligns="l,l"}
+
+- - 項目
+  - 記入する内容
+
+- - `thesis-type-ja`、`thesis-type-en`
+  - 学位論文の種類。`ja`では和文のみ、`enja`と`enen`では英文と和文を表示する。
+
+- - `title-ja`、`title-en`
+  - 和文と英文の題目。
+
+- - `author-ja`、`author-en`
+  - 和文と英文の著者名。
+
+- - `affiliation-ja`、`affiliation-en`
+  - 和文と英文の所属。
+
+- - `committee-ja`
+  - 和文の審査委員名簿。委員ごとに`family`（姓）、`given`（名）、`position`（職位）を指定する。
+
+- - `committee-en`
+  - 英文の審査委員名簿。委員ごとに`name`（氏名）と`position`（職位）を指定する。
+
+- - `year-ja`、`year-en`
+  - 和暦と西暦の提出年。
+
+`inside-cover`の設定項目。 {#tbl-cover-metadata}
+
+:::
+
+審査委員は表示順に記入する。主査や所属大学などを添える場合は、各委員の`misc`に記入すると括弧付きで表示される。
+PDF出力の配置を調整する場合は、`_extensions/quarto-thesis/typst/preview-inside-cover.typ`をプレビューしながら、同じディレクトリの`inside-cover.typ`を編集するとよい。
+各形式に共通する名簿の配置は`committee-roster`で指定する。
+Wordの配置は`_extensions/quarto-thesis/docx/layout.py`の`insert_cover`で指定する。
+
+::: {#fig-inside-covers layout-ncol=3}
+
+![`ja`](../figures/inside-cover-ja.png){#fig-inside-cover-ja width=100%}
+
+![`enja`](../figures/inside-cover-enja.png){#fig-inside-cover-enja width=100%}
+
+![`enen`](../figures/inside-cover-enen.png){#fig-inside-cover-enen width=100%}
+
+中表紙の例。
+
+:::
+
+### 本文の書き方
+
+本文はMarkdown記法で`.qmd`ファイルに記述する。
+章ごとに`.qmd`ファイルを作成し、`_quarto.yml`の`chapters:`に配置することで、章の追加や削除、順番の入れ替えが可能である。
+ファイル冒頭のタイトルに`{#label}`を与えることで、章を参照できる。
+また、要旨や謝辞、参考文献のように、章番号が不要な場合は、`{.unnumbered}`を与えることで章番号を省ける。
+要旨と謝辞の見出しは、それぞれ`chapters/abstract.qmd`と`chapters/acknowledgment.qmd`の先頭に記述する。
+見出しを変更する場合も、体裁の適用に用いる識別子`#abstract`と`#acknowledgment`を指定する。
+Quartoで使用できるMarkdown記法は<https://quarto.org/docs/authoring/markdown-basics.html>にまとめられている。
+@tbl-body-markdown にMakrdown記法の例を示す。
+
+::: {.list-table aligns="l,l"}
+
+- - 用途
+  - 記法
+
+- - 章タイトル
+  - `# 章タイトル`
+
+- - 節タイトル
+  - `## 節タイトル`
+
+- - 小節タイトル
+  - `### タイトル`
+
+- - 改ページ
+  - `{{{<pagebreak>}}}`
+
+本文で使用するMarkdown記法の例。 {#tbl-body-markdown}
+
+:::
+
+### 図の挿入
+
+図の挿入方法は<https://quarto.org/docs/authoring/figures.html>にまとめられている。
+1枚の図を挿入する例を @fig-png に、2枚の図を2列で並べて挿入する例を @fig-2col に示す。
+2列の場合、@fig-svg と @fig-pdf のように、それぞれにキャプションを入れたり、両者をまとめて1つのキャプションを入れたりできる。
+キャプションの揃え方と幅は`_quarto.yml`の`caption:`から指定できる。
+
+```markdown
+![PNG形式の図の挿入例。](../figures/png.png){#fig-png width=80%}
+```
+
+![PNG形式の図の挿入例。](../figures/png.png){#fig-png width=80%}
+
+{{<pagebreak>}}
+
+```markdown
+::: {#fig-2col layout-ncol=2}
+
+![SVG形式の図。](../figures/svg.svg){#fig-svg width=80%}
+
+![PDF形式の図。](../figures/pdf.pdf){#fig-pdf width=80%}
+
+SVG形式の図とPDF形式の図を、2列で並べて表示する例。
+
+:::
+```
+
+::: {#fig-2col layout-ncol=2}
+
+![SVG形式の図。](../figures/svg.svg){#fig-svg width=80%}
+
+![PDF形式の図。](../figures/pdf.pdf){#fig-pdf width=80%}
+
+SVG形式の図とPDF形式の図を、2列で並べて表示する例。
+
+:::
+
+### 表の挿入
+
+表の挿入方法は<https://quarto.org/docs/authoring/tables.html>にまとめられている。
+Markdown記法の表の例を @tbl-markdown-table に、List Tableの例を @tbl-list-table に示す。
+キャプションの揃え方と幅は`_quarto.yml`の`caption:`から指定できる。
+
+```markdown
+| Left | Center | Right |
+|:-----|:------:|------:|
+| left | center | right |
+
+: Markdown記法の表の例。 {#tbl-markdown-table}
+```
+
+| Left | Center | Right |
+|:-----|:------:|------:|
+| left | center | right |
+
+: Markdown記法の表の例。 {#tbl-markdown-table}
+
+{{<pagebreak>}}
+
+```markdown
+::: {.list-table aligns="r,c,l"}
+
+- - Right
+  - Center
+  - Left
+
+- - right
+  - center
+  - left
+
+List Tableの例。 {#tbl-list-table}
+
+:::
+```
+
+::: {.list-table aligns="r,c,l"}
+
+- - Right
+  - Center
+  - Left
+
+- - right
+  - center
+  - left
+
+List Tableの例。 {#tbl-list-table}
+
+:::
+
+体裁を細かく調整する場合は、`#ref(<tbl-typst-table>) のように、`{=typst}直接Typst記法で表を作成することもできる。
+この場合、HTMLとDOCXでは出力されない。
+
+````markdown
+```{=typst}
+#figure(
+    table(
+      columns: (5em, 10em, 1fr),
+      stroke: (0.75pt+red),
+      align: (left, center, right),
+      [Left], [Center], [Right],
+      [left], table.cell(colspan: 2)[center+right]
+    ),
+    kind: "quarto-float-tbl",
+    supplement: [表],
+    caption: figure.caption(position: top)[Typst記法で作成した表の例。],
+) <tbl-typst-table>
+```
+````
+
+```{=typst}
+#figure(
+    table(
+      columns: (5em, 10em, 1fr),
+      stroke: (0.75pt+red),
+      align: (left, center, right),
+      [Left], [Center], [Right],
+      [left], table.cell(colspan: 2)[center+right]
+    ),
+    kind: "quarto-float-tbl",
+    supplement: [表],
+    caption: figure.caption(position: top)[Typst記法で作成した表の例。],
+) <tbl-typst-table>
+```
+
+### 数式とコード、リンクの挿入
+
+数式はLaTeX記法またはTypst記法で書ける。
+どちらの記法でも、`$`で囲むとインライン数式になり、`$$`で囲むとブロック数式になる。
+ブロック数式は、`{#eq-label}`のようにラベルを付けることで、`@eq-label`で参照できる。
+
+#### LaTeX記法
+
+```markdown
+関数 $f(x) = e^{-x^2}$ の全実数上での積分は
+$$
+\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = \sqrt{\pi}
+$$ {#eq-label-latex}
+となる。
+```
+
+関数 $f(x) = e^{-x^2}$ の全実数上での積分は
+$$
+\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = \sqrt{\pi}
+$$ {#eq-label-latex}
+となる。
+
+#### Typst記法
+
+```markdown
+関数 $f(x) = e^(-x^2)$ の全実数上での積分は
+$$
+integral_(-infinity)^infinity f(x) dif x = sqrt(pi)
+$$ {#eq-label-typst}
+となる。
+```
+
+Typstを使用したい場合は[quarto-typst-render](https://github.com/mcanouil/quarto-typst-render)を導入し、`_quarto.yml`の以下の設定を有効にする。
+
+```sh
+quarto add mcanouil/quarto-typst-render@0.23.0
+```
+
+```yaml
+format:
+  quarto-thesis-typst:
+    filters:
+      - typst-render
+    extensions:
+      typst-render:
+        math: typst
+thesis-typst-math: true
+```
+
+#### コードとリンク
+
+コードの記法は<https://quarto.org/docs/output-formats/html-code.html>にまとめられている。
+コードも同様に、インラインコードは``code``のように、バッククォートで囲み、コードブロックは、以下のように記述する。
+
+````markdown
+```python
+print("Hello, world!")
+```
+````
+
+リンクは`[text](url)`のように記述することで作成できる。
+URLは`<url>`としてもよい。
+
+### 単位の記法
+
+量を記述するときには、国際単位系（SI; Le Système international d'unités）に従うことが求められる。
+例えば、単位を立体で書くことや、数値と単位の間に空白を入れることなど、規則と推奨事項がある。
+詳しい規則は[SI Brochure](https://www.bipm.org/en/publications/si-brochure)や産業技術総合研究所計量標準総合センターによる[日本語訳](https://unit.aist.go.jp/nmij/public/report/si-brochure/pdf/SI/SI_9th_4.01_%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88.pdf)を参照されたい。
+
+LaTeXでは[siunitx](https://ctan.org/pkg/siunitx)、Typstでは[fancy-units](https://github.com/janekfleper/typst-fancy-units)などがあり、簡便にSI単位を記述できる。
+本テンプレートはMarkdown形式で記述された本文中のSI単位を検出し、narrow no-break space（` `; U+202F）を用いて整形する。
+ただし、数式中の単位は整形されないため、LaTeX記法では`1\,\mathrm{m}`、Typst記法では`1 "m"`などと書く必要がある。
+午前/午後を表すam/pmのように、単位として整形しないものは、`{1 pm}`のように中括弧で囲む（<https://github.com/inaniwaudon/minitype-tsukuba-cs-thesis-template>を参考にさせていただいた）。
+本テンプレートにおける単位の記法の例を @tbl-unit に示す。
+
+::: {.list-table aligns="l,l"}
+
+- - コード
+  - 出力
+
+- - `1 m`、`1 (m/s^2)/Hz`、`1 ms`
+  - 1 m、1 (m/s^2)/Hz、1 ms
+
+- - `{1 pm}`、`1 pm`
+  - {1 pm}、1 pm
+
+- - `1e-3 m`
+  - 1e-3 m
+
+単位の記法の例。 {#tbl-unit}
+
+:::
+
+### 引用・参考文献
+
+参考文献の出力は`chapters/references.qmd`の`#refs`が担っており、`_quarto.yml`の`bibliography`で指定した`references.bib`の内容を基に作成される。
+引用形式は`_quarto.yml`の`csl:`で指定したCSLファイルに従う。
+引用の記法は<https://quarto.org/docs/authoring/citations.html>にまとめられている。
+@tbl-citation に引用の記法と、[American Geophysical Union（AGU）のCSL](https://editor.citationstyles.org/styleInfo/?styleId=http%3A%2F%2Fwww.zotero.org%2Fstyles%2Famerican-geophysical-union)を用いた場合の出力例を示す。
+
+::: {.list-table aligns="l,l,l"}
+
+- - コード
+  - デフォルト
+  - AGU形式
+
+- - `@author2026`
+  - @author2026
+  - Author & Buthor (2026)
+
+- - `[@author2026]`
+  - [@author2026]
+  - (Author & Buthor, 2026)
+
+- - `[@author2026; @anothor2025]`
+  - [@author2026; @anothor2025]
+  - (Another & Other, 2025; Author & Buthor, 2026)
+
+- - `[@author2026\; ABC]`
+  - [@author2026\; ABC]
+  - (Author & Buthor, 2026; ABC)
+
+引用の記法とAGU形式での出力の例。 {#tbl-citation}
+
+:::
+
+@tbl-citation のデフォルトのように、本文の言語（`_quarto.yml`の`lang`）が`ja`の場合、"Author et al."が「Author ほか」、"Author & Buthor"が「Author と Buthor」と出力されることがある。
+この問題は、cslファイルに以下を追加することで解決できる。
+
+```xml
+<locale xml:lang="ja">
+  <terms>
+    <term name="and">&amp;</term>
+    <term name="et-al">et al.</term>
+  </terms>
+</locale>
+```
+
+
+### 付録の書き方
+
+付録は`_quarto.yml`の`book: appendices:`に`.qmd`ファイルを追加することで出力できる。
+
+### レイアウトの変更
+
+PDFのレイアウトは`_extensions/quarto-thesis/typst/`にあるTypstファイルで指定されている。
+VSCodeなどで`preview-template-ja.typ`などのプレビューを確認しながら、他の`.typ`ファイルを編集することで、レイアウトを変更できる。
+DOCXのレイアウトは`_extensions/quarto-thesis/docx/`にあるファイルで指定されている。

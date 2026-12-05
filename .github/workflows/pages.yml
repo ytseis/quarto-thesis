@@ -1,0 +1,59 @@
+name: Deploy Quarto book to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref_name == github.event.repository.default_branch
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site and DOCX source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _book/index.html
+          test -s _book/thesis.pdf
+          test -s _book/thesis.docx
+
+          docx_dir=_extensions/quarto-thesis/docx
+          cp "$docx_dir/NOTICE.txt" _book/DOCX-NOTICE.txt
+          cp "$docx_dir/COPYING.GPL-2.0.txt" _book/
+          cp LICENSE _book/LICENSE-MIT.txt
+
+          source_dir=$(mktemp -d)
+          trap 'rm -rf -- "$source_dir"' EXIT
+          unzip -q "$docx_dir/reference.docx" -d "$source_dir/reference-docx-xml"
+          cp -R LICENSE README.md _quarto.yml _metadata.yml index.qmd chapters figures references.bib _extensions "$source_dir/"
+          tar -czf _book/docx-source.tar.gz -C "$source_dir" .
+          test -s _book/docx-source.tar.gz
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _book
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

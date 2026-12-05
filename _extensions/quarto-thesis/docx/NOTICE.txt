@@ -1,0 +1,28 @@
+Pandoc-derived DOCX files in quarto-thesis
+
+Pandoc copyright (C) 2006-2024 John MacFarlane.
+See https://github.com/jgm/pandoc/blob/3.10/COPYRIGHT.
+
+The bundled reference.docx is a modified version of Pandoc's default
+reference document. The upstream XML is in data/docx/ in Pandoc 3.10:
+https://github.com/jgm/pandoc/tree/3.10/data/docx
+The BSD option in Pandoc's COPYRIGHT applies to data/templates/.
+
+The modified reference document and its parts carried into the sample
+thesis.docx are distributed under the GNU General Public License,
+version 2 or (at your option) any later version, without warranty.
+See COPYING.GPL-2.0.txt for the full license text. This notice covers
+the Pandoc-derived material in the two DOCX files.
+
+quarto-thesis modified the reference document on 2026-12-05.
+The changes cover styles, page layout and a page-number footer, plus
+the package entries needed to register the footer.
+
+The Pages distribution provides docx-source.tar.gz alongside thesis.docx.
+It contains the editable reference XML, this notice, the license, and
+the project inputs and scripts for building the sample. In a checkout,
+extract reference.docx as a ZIP archive to obtain the same reference XML.
+That XML includes the exact styles shipped with the reference document.
+layout.py --reference generates a new reference using the current layout
+defaults. Run quarto render --to quarto-thesis-docx from the project root
+to build the sample using the supplied reference.docx.

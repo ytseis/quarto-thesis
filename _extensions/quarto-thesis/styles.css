@@ -1,0 +1,14 @@
+/* 和文と欧文・数字の間*/
+body {
+  text-autospace: normal;
+}
+
+/* inline数式の前後 */
+math:not([display="block"]) {
+  margin-inline: 0.125em;
+}
+
+/* ブロック数式の前後 */
+math[display="block"] {
+  margin-block: 0.25em;
+}

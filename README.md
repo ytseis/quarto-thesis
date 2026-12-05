@@ -1,0 +1,90 @@
+# quarto-thesis
+
+Quarto Bookで学位論文を執筆し、HTML、PDF、DOCXで出力するためのテンプレート。
+PDFはTypstで組版される。
+
+- 出力の例：
+  - [HTML](https://ytseis.github.io/quarto-thesis/)
+  - [PDF](https://ytseis.github.io/quarto-thesis/thesis.pdf)
+  - [DOCX](https://ytseis.github.io/quarto-thesis/thesis.docx)（ダウンロードされます）
+
+## 環境
+
+- Ubuntu 24.04.5 LTS
+- Quarto 1.11.9
+- Typst 0.15.1
+- Python 3.12.3
+
+## 使い方
+
+### Quartoの導入
+
+Quartoの導入方法は[公式サイト](https://quarto.org/docs/get-started/)を参照されたい。
+Linuxの場合は
+```sh
+dpkg --print-architecture
+```
+が`amd64`の場合は`quarto-1.11.9-linux-amd64.deb`、`arm64`の場合は`quarto-1.11.9-linux-arm64.deb`をダウンロードし、ファイルのあるディレクトリで次を実行する。
+
+```sh
+sudo apt install ./quarto-1.11.9-linux-amd64.deb
+# あるいは
+# sudo apt install ./quarto-1.11.9-linux-arm64.deb
+
+# versionの確認
+quarto --version
+quarto typst --version
+```
+
+### 本テンプレートの導入
+
+本リポジトリをcloneするかZipをダウンロードして展開し、`_quarto.yml`、`_metadata.yml`を編集し、本文は`chapters/*.qmd`に書く。
+```sh
+git clone https://github.com/ytseis/quarto-thesis.git
+```
+
+HTML、PDF、DOCXをまとめて出力する場合は`quarto render`。
+それぞれ個別に出力する場合は次のコマンドを実行する。
+
+```sh
+quarto render --to quarto-thesis-html
+quarto render --to quarto-thesis-typst
+quarto render --to quarto-thesis-docx
+```
+
+出力は`_book/`に生成される。
+詳しい使い方は<https://ytseis.github.io/quarto-thesis/chapters/how-to-use.html>か[本文](_book/thesis.pdf)の第2章を参照されたい。
+
+数式はLaTeXで書けるが、Typstを使用したい場合は[quarto-typst-render](https://github.com/mcanouil/quarto-typst-render)を導入し、`_quarto.yml`の以下の設定を有効にする。
+
+```sh
+quarto add mcanouil/quarto-typst-render@0.23.0
+```
+
+```yaml:_quarto.yml
+format:
+  quarto-thesis-typst:
+    filters:
+      - typst-render
+    extensions:
+      typst-render:
+        math: typst
+thesis-typst-math: true
+```
+
+## ライセンス
+
+本テンプレート（`quarto-thesis`）の自作部分は [MIT ライセンス](LICENSE) で公開する。
+同梱する第三者の素材には、それぞれのライセンスが適用される。
+
+`_extensions/quarto-thesis/docx/reference.docx`はPandocの既定の参照文書を改変したものである。
+この参照文書と、サンプル`_book/thesis.docx`に含まれるPandoc由来の部分は、GPL v2以降で配布する。
+
+- [著作権表示・改変内容](_extensions/quarto-thesis/docx/NOTICE.txt)
+- [GPL v2 本文](_extensions/quarto-thesis/docx/COPYING.GPL-2.0.txt)
+- [公開サンプルの対応ソース](https://ytseis.github.io/quarto-thesis/docx-source.tar.gz)
+
+Typst出力用に、Quarto同梱の[Orange Book](https://github.com/quarto-ext/orange-book)拡張から、MITライセンスのファイルを同梱している。
+
+- [対象ファイルと出典](_extensions/quarto-thesis/UPSTREAM.md)
+- [Orange Book の MIT ライセンス本文](_extensions/quarto-thesis/LICENSE-orange-book)

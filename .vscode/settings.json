@@ -1,0 +1,5 @@
+{
+  "files.associations": {
+    "**/_extensions/quarto-thesis/typst-show.typ": "plaintext"
+  }
+}

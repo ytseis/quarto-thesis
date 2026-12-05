@@ -1,0 +1,54 @@
+# _quarto.ymlと分けているので、.gitignoreしたり、project外に置いたりできる
+inside-cover:
+  language: ja # 中表紙の言語。和文: ja、英文（和文中心）: enja、英文（英文中心）: enen
+  thesis-type-ja: 学位論文
+  thesis-type-en: Degree Thesis
+  # タイトルと所属は`- `で改行できる。
+  title-en:
+    - How to write a thesis
+    - using Quarto
+  title-ja:
+    - Quartoを用いた
+    - 学位論文の作成方法
+  author-en: Taro Gakusei
+  author-ja: 学生 太郎
+  affiliation-en:
+    - Department of ◯◯
+    - Graduate School of ◯◯
+    - ◯◯ University
+  committee-en:
+    - name: Kyoin Shido
+      position: Professor
+      misc: Chair, Supervisor
+    - name: Jun Kyoju
+      position: Associate Professor
+    - name: Kaido Kita
+      position: Professor
+      misc: Hokkaido University
+    - name: □□ ◯◯
+      position: Professor
+    - name: △△ ◇◇
+      position: Professor
+  year-en: 2026
+  affiliation-ja:
+    - ◯◯大学大学院◯◯研究科
+    - ◯◯専攻
+  committee-ja:
+    - family: 指導
+      given: 教員
+      position: 教授
+      misc: 指導教員・主査
+    - family: 教授
+      given: 准
+      position: 准教授
+    - family: 北
+      given: 海道
+      position: 教授
+      misc: 北海道大学
+    - family: ◯◯
+      given: □□
+      position: 教授
+    - family: ◇◇
+      given: △△
+      position: 教授
+  year-ja: 令和8年
