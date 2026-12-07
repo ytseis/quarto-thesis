@@ -480,8 +480,10 @@ def insert_cover(body, metadata, front):
     japanese = language == "ja"
     thesis_type_ja = metadata.get("thesis-type-ja", "修士論文")
     thesis_type_en = metadata.get("thesis-type-en", "Master's Thesis")
-    add([thesis_type_ja] if japanese else [thesis_type_en, thesis_type_ja],
-        102 if japanese else 86)
+    if language == "enja":
+        add([thesis_type_en, thesis_type_ja], 86)
+    else:
+        add([thesis_type_ja if japanese else thesis_type_en], 102)
     primary = lines("title-ja" if japanese else "title-en")
     secondary = lines("title-en" if japanese else "title-ja")
     secondary[0] = "［" + secondary[0]

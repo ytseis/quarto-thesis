@@ -5,6 +5,12 @@
   value
 }
 
+// 和文表紙の位置を基準に、論文種別と主題目の先頭行を揃える。
+#let place-cover-heading(thesis-type, title) = {
+  place(top + center, dy: 52.2pt)[#text(top-edge: 0.8em, thesis-type)]
+  place(top + center, dy: 117.3pt, title)
+}
+
 // 5行分の高さを確保し、委員数によらず見出しの位置を固定する。
 #let committee-roster(heading, columns, alignments, members, column-gutter: 0pt) = {
   let row-count = 5
@@ -81,7 +87,7 @@
     ]
 
     [
-      #lines(title-ja)
+      #text(top-edge: 0.8em, lines(title-ja))
       $
         lr(
           [
@@ -95,11 +101,10 @@
   }
 
   [
-    #v(2em)
-    #linebreak()
-    #metadata.at("thesis-type-ja", default: "修士論文")
-    #v(2em)
-    #show-title(title-ja, title-en)
+    #place-cover-heading(
+      metadata.at("thesis-type-ja", default: "修士論文"),
+      show-title(title-ja, title-en),
+    )
     // ページ本文領域の下端を基準に、各欄を固定する。
     #place(bottom + center, dy: -16.5em)[
       #lines(affiliation-ja)
@@ -216,7 +221,7 @@
       ]
     }
     [
-      #lines(title-en)
+      #text(top-edge: 0.8em, lines(title-en))
       $
         lr(
           [
@@ -230,12 +235,10 @@
   }
 
   [
-    #v(2em)
-    #metadata.at("thesis-type-en", default: "Master's Thesis")
-    #linebreak()
-    #metadata.at("thesis-type-ja", default: "修士論文")
-    #v(2em)
-    #show-title(title-en, title-ja)
+    #place-cover-heading(
+      metadata.at("thesis-type-en", default: "Master's Thesis"),
+      show-title(title-en, title-ja),
+    )
     // ページ本文領域の下端を基準に、各欄を固定する。
     #place(bottom + center, dy: -15.5em)[
       #author-en
