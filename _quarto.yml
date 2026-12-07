@@ -1,10 +1,10 @@
 # 体裁などの設定
-# _extension/quarto-thesis/_extension.ymlにもその他の設定項目がある
+# _extensions/ytseis/quarto-thesis/_extension.ymlにもその他の設定項目がある
 
 project:
   type: book
   post-render:
-    - python3 _extensions/quarto-thesis/docx/layout.py
+    - python3 post-render.py
 
 format:
   quarto-thesis-html:

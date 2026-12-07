@@ -20,11 +20,13 @@ python3 --version
 ```
 
 Quartoの導入方法は[公式サイト](https://quarto.org/docs/get-started/)を参照されたい。
-Linuxの場合は
+Linuxの場合、
+
 ```sh
 dpkg --print-architecture
 ```
-が`amd64`の場合は`quarto-1.11.9-linux-amd64.deb`、`arm64`の場合は`quarto-1.11.9-linux-arm64.deb`をダウンロードし、ファイルのあるディレクトリで次を実行する。
+
+の結果に対応する`quarto-1.11.9-linux-*.deb`をダウンロードし、ファイルのあるディレクトリで次を実行する。
 
 ```sh
 sudo apt install ./quarto-1.11.9-linux-amd64.deb
@@ -34,6 +36,16 @@ sudo apt install ./quarto-1.11.9-linux-amd64.deb
 # versionの確認
 quarto --version
 quarto typst --version
+```
+
+{{<pagebreak>}}
+
+### 本テンプレートの導入
+
+以下を実行して、必要なファイルを用意する。
+
+```sh
+quarto use template ytseis/quarto-thesis
 ```
 
 ### ディレクトリ構成
@@ -79,7 +91,7 @@ quarto typst --version
 - - `references.bib`
   - 文献データ（BibTeX形式）
 
-- - `_extensions/quarto-thesis/`
+- - `_extensions/ytseis/quarto-thesis/`
   - テンプレートの本体
 
 - - `_book/`
@@ -108,8 +120,6 @@ quarto render --to quarto-thesis-docx
 `quarto preview`を使用すると、HTML形式でのリアルタイムプレビューが可能である。
 HTMLでは、`/`キーを押すことで文書内での検索が可能である。
 また、左上のボタンからPDFおよびDOCXのダウンロードと、HTMLでのライトモードとダークモードの切り替えが可能である。
-
-{{<pagebreak>}}
 
 ## 執筆の方法
 
@@ -156,7 +166,7 @@ PDFとWordの中表紙は、`_metadata.yml`の`inside-cover`に記入した情�
   - 記入する内容
 
 - - `thesis-type-ja`、`thesis-type-en`
-  - 学位論文の種類。`ja`では和文のみ、`enja`と`enen`では英文と和文を表示する。
+  - 学位論文の種類。`ja`、`enja`、`enen`から選ぶ。
 
 - - `title-ja`、`title-en`
   - 和文と英文の題目。
@@ -168,10 +178,10 @@ PDFとWordの中表紙は、`_metadata.yml`の`inside-cover`に記入した情�
   - 和文と英文の所属。
 
 - - `committee-ja`
-  - 和文の審査委員名簿。委員ごとに`family`（姓）、`given`（名）、`position`（職位）を指定する。
+  - 和文の審査委員名簿。
 
 - - `committee-en`
-  - 英文の審査委員名簿。委員ごとに`name`（氏名）と`position`（職位）を指定する。
+  - 英文の審査委員名簿。
 
 - - `year-ja`、`year-en`
   - 和暦と西暦の提出年。
@@ -181,9 +191,9 @@ PDFとWordの中表紙は、`_metadata.yml`の`inside-cover`に記入した情�
 :::
 
 審査委員は表示順に記入する。主査や所属大学などを添える場合は、各委員の`misc`に記入すると括弧付きで表示される。
-PDF出力の配置を調整する場合は、`_extensions/quarto-thesis/typst/preview-inside-cover.typ`をプレビューしながら、同じディレクトリの`inside-cover.typ`を編集するとよい。
+PDF出力の配置を調整する場合は、`_extensions/ytseis/quarto-thesis/typst/preview-inside-cover.typ`をプレビューしながら、同じディレクトリの`inside-cover.typ`を編集するとよい。
 各形式に共通する名簿の配置は`committee-roster`で指定する。
-Wordの配置は`_extensions/quarto-thesis/docx/layout.py`の`insert_cover`で指定する。
+Wordの配置は`_extensions/ytseis/quarto-thesis/docx/layout.py`の`insert_cover`で指定する。
 
 ::: {#fig-inside-covers layout-ncol=3}
 
@@ -242,8 +252,6 @@ Quartoで使用できるMarkdown記法は<https://quarto.org/docs/authoring/mark
 
 ![PNG形式の図の挿入例。](../figures/png.png){#fig-png width=80%}
 
-{{<pagebreak>}}
-
 ```markdown
 ::: {#fig-2col layout-ncol=2}
 
@@ -285,8 +293,6 @@ Markdown記法の表の例を @tbl-markdown-table に、List Tableの例を @tbl
 | left | center | right |
 
 : Markdown記法の表の例。 {#tbl-markdown-table}
-
-{{<pagebreak>}}
 
 ```markdown
 ::: {.list-table aligns="r,c,l"}
@@ -457,7 +463,7 @@ LaTeXでは[siunitx](https://ctan.org/pkg/siunitx)、Typstでは[fancy-units](ht
 
 - - コード
   - デフォルト
-  - AGU形式
+  - AGU形式（リンクなし）
 
 - - `@author2026`
   - @author2026
@@ -491,13 +497,8 @@ LaTeXでは[siunitx](https://ctan.org/pkg/siunitx)、Typstでは[fancy-units](ht
 </locale>
 ```
 
-
-### 付録の書き方
-
-付録は`_quarto.yml`の`book: appendices:`に`.qmd`ファイルを追加することで出力できる。
-
 ### レイアウトの変更
 
-PDFのレイアウトは`_extensions/quarto-thesis/typst/`にあるTypstファイルで指定されている。
+PDFのレイアウトは`_extensions/ytseis/quarto-thesis/typst/`にあるTypstファイルで指定されている。
 VSCodeなどで`preview-template-ja.typ`などのプレビューを確認しながら、他の`.typ`ファイルを編集することで、レイアウトを変更できる。
-DOCXのレイアウトは`_extensions/quarto-thesis/docx/`にあるファイルで指定されている。
+DOCXのレイアウトは`_extensions/ytseis/quarto-thesis/docx/`にあるファイルで指定されている。

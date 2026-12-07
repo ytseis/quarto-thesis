@@ -1,7 +1,7 @@
 // Tinymistのプレビューはこのファイルを開いて起動してください。
 // 共通体裁は _quarto.yml で指定し、Quarto renderで確認してください。
 // 単独プレビューは layout/defaults.typ の共通既定値を使います。
-// 各レイアウト固有の描画処理は _extensions/quarto-thesis/typst/ を編集します。
+// 各レイアウト固有の描画処理は _extensions/ytseis/quarto-thesis/typst/ を編集します。
 // このファイルには確認用の文章だけを置いています。
 #import "acknowledgment.typ": acknowledgment
 #import "abstract.typ": abstract-page

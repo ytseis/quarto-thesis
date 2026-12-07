@@ -38,11 +38,13 @@ quarto typst --version
 
 ### 本テンプレートの導入
 
-本リポジトリをcloneするかZipをダウンロードして展開し、`_quarto.yml`、`_metadata.yml`を編集し、本文は`chapters/*.qmd`に書く。
+以下を実行して、必要なファイルを用意する。
+
 ```sh
-git clone https://github.com/ytseis/quarto-thesis.git
+quarto use template ytseis/quarto-thesis
 ```
 
+`_quarto.yml`と`_metadata.yml`を編集し、本文は`chapters/*.qmd`に記述する。
 HTML、PDF、DOCXをまとめて出力する場合は`quarto render`。
 それぞれ個別に出力する場合は次のコマンドを実行する。
 
@@ -77,14 +79,14 @@ thesis-typst-math: true
 本テンプレート（`quarto-thesis`）の自作部分は [MIT ライセンス](LICENSE) で公開する。
 同梱する第三者の素材には、それぞれのライセンスが適用される。
 
-`_extensions/quarto-thesis/docx/reference.docx`はPandocの既定の参照文書を改変したものである。
+`_extensions/ytseis/quarto-thesis/docx/reference.docx`はPandocの既定の参照文書を改変したものである。
 この参照文書と、サンプル`_book/thesis.docx`に含まれるPandoc由来の部分は、GPL v2以降で配布する。
 
-- [著作権表示・改変内容](_extensions/quarto-thesis/docx/NOTICE.txt)
-- [GPL v2 本文](_extensions/quarto-thesis/docx/COPYING.GPL-2.0.txt)
+- [著作権表示・改変内容](_extensions/ytseis/quarto-thesis/docx/NOTICE.txt)
+- [GPL v2 本文](_extensions/ytseis/quarto-thesis/docx/COPYING.GPL-2.0.txt)
 - [公開サンプルの対応ソース](https://ytseis.github.io/quarto-thesis/docx-source.tar.gz)
 
 Typst出力用に、Quarto同梱の[Orange Book](https://github.com/quarto-ext/orange-book)拡張から、MITライセンスのファイルを同梱している。
 
-- [対象ファイルと出典](_extensions/quarto-thesis/UPSTREAM.md)
-- [Orange Book の MIT ライセンス本文](_extensions/quarto-thesis/LICENSE-orange-book)
+- [対象ファイルと出典](_extensions/ytseis/quarto-thesis/UPSTREAM.md)
+- [Orange Book の MIT ライセンス本文](_extensions/ytseis/quarto-thesis/LICENSE-orange-book)

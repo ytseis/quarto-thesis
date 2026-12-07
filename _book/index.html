@@ -120,7 +120,7 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 </style>
 
 
-<link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/quarto-thesis/styles.css">
+<link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/ytseis/quarto-thesis/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a><script id="quarto-html-before-body" type="application/javascript">
@@ -460,9 +460,9 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 </section>
 <section id="本テンプレートの導入" class="level3">
 <h3 class="anchored" data-anchor-id="本テンプレートの導入">本テンプレートの導入</h3>
-<p>本リポジトリをcloneするかZipをダウンロードして展開し，<code>_quarto.yml</code>，<code>_metadata.yml</code>を編集し，本文は<code>chapters/*.qmd</code>に書く．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ytseis/quarto-thesis.git</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p>HTML，PDF，DOCXをまとめて出力する場合は<code>quarto render</code>．それぞれ個別に出力する場合は次のコマンドを実行する．</p>
+<p>以下を実行して，必要なファイルを用意する．</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> use template ytseis/quarto-thesis</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>_quarto.yml</code>と<code>_metadata.yml</code>を編集し，本文は<code>chapters/*.qmd</code>に記述する．HTML，PDF，DOCXをまとめて出力する場合は<code>quarto render</code>．それぞれ個別に出力する場合は次のコマンドを実行する．</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-html</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-typst</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-docx</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -482,7 +482,7 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 <section id="ライセンス" class="level2">
 <h2 class="anchored" data-anchor-id="ライセンス">ライセンス</h2>
 <p>本テンプレート（<code>quarto-thesis</code>）の自作部分は <a href="https://ytseis.github.io/quarto-thesis/LICENSE-MIT.txt">MIT ライセンス</a> で公開する．同梱する第三者の素材には，それぞれのライセンスが適用される．</p>
-<p><code>_extensions/quarto-thesis/docx/reference.docx</code>はPandocの既定の参照文書を改変したものである．この参照文書と，サンプル<code>_book/thesis.docx</code>に含まれるPandoc由来の部分は，GPL v2以降で配布する．</p>
+<p><code>_extensions/ytseis/quarto-thesis/docx/reference.docx</code>はPandocの既定の参照文書を改変したものである．この参照文書と，サンプル<code>_book/thesis.docx</code>に含まれるPandoc由来の部分は，GPL v2以降で配布する．</p>
 <ul>
 <li><a href="https://ytseis.github.io/quarto-thesis/DOCX-NOTICE.txt">著作権表示・改変内容</a></li>
 <li><a href="https://ytseis.github.io/quarto-thesis/COPYING.GPL-2.0.txt">GPL v2 本文</a></li>
@@ -490,8 +490,8 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 </ul>
 <p>Typst出力用に，Quarto同梱の<a href="https://github.com/quarto-ext/orange-book">Orange Book</a>拡張から，MITライセンスのファイルを同梱している．</p>
 <ul>
-<li><a href="https://github.com/ytseis/quarto-thesis/blob/main/_extensions/quarto-thesis/UPSTREAM.md">対象ファイルと出典</a></li>
-<li><a href="https://github.com/ytseis/quarto-thesis/blob/main/_extensions/quarto-thesis/LICENSE-orange-book">Orange Book の MIT ライセンス本文</a></li>
+<li><a href="https://github.com/ytseis/quarto-thesis/blob/main/_extensions/ytseis/quarto-thesis/UPSTREAM.md">対象ファイルと出典</a></li>
+<li><a href="https://github.com/ytseis/quarto-thesis/blob/main/_extensions/ytseis/quarto-thesis/LICENSE-orange-book">Orange Book の MIT ライセンス本文</a></li>
 </ul>
 
 

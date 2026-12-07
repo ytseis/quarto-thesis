@@ -169,7 +169,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../site_libs/quarto-contrib/quarto-project/quarto-thesis/styles.css">
+<link rel="stylesheet" href="../site_libs/quarto-contrib/quarto-project/ytseis/quarto-thesis/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a><script id="quarto-html-before-body" type="application/javascript">
@@ -454,8 +454,9 @@ window.Quarto = {
   <li><a href="#本テンプレートの概要" id="toc-本テンプレートの概要" class="nav-link active" data-scroll-target="#本テンプレートの概要"><span class="header-section-number">2.1</span> 本テンプレートの概要</a>
   <ul class="collapse">
   <li><a href="#実行環境" id="toc-実行環境" class="nav-link" data-scroll-target="#実行環境"><span class="header-section-number">2.1.1</span> 実行環境</a></li>
-  <li><a href="#ディレクトリ構成" id="toc-ディレクトリ構成" class="nav-link" data-scroll-target="#ディレクトリ構成"><span class="header-section-number">2.1.2</span> ディレクトリ構成</a></li>
-  <li><a href="#レンダリング" id="toc-レンダリング" class="nav-link" data-scroll-target="#レンダリング"><span class="header-section-number">2.1.3</span> レンダリング</a></li>
+  <li><a href="#本テンプレートの導入" id="toc-本テンプレートの導入" class="nav-link" data-scroll-target="#本テンプレートの導入"><span class="header-section-number">2.1.2</span> 本テンプレートの導入</a></li>
+  <li><a href="#ディレクトリ構成" id="toc-ディレクトリ構成" class="nav-link" data-scroll-target="#ディレクトリ構成"><span class="header-section-number">2.1.3</span> ディレクトリ構成</a></li>
+  <li><a href="#レンダリング" id="toc-レンダリング" class="nav-link" data-scroll-target="#レンダリング"><span class="header-section-number">2.1.4</span> レンダリング</a></li>
   </ul></li>
   <li><a href="#執筆の方法" id="toc-執筆の方法" class="nav-link" data-scroll-target="#執筆の方法"><span class="header-section-number">2.2</span> 執筆の方法</a>
   <ul class="collapse">
@@ -466,8 +467,7 @@ window.Quarto = {
   <li><a href="#数式とコードリンクの挿入" id="toc-数式とコードリンクの挿入" class="nav-link" data-scroll-target="#数式とコードリンクの挿入"><span class="header-section-number">2.2.5</span> 数式とコード，リンクの挿入</a></li>
   <li><a href="#単位の記法" id="toc-単位の記法" class="nav-link" data-scroll-target="#単位の記法"><span class="header-section-number">2.2.6</span> 単位の記法</a></li>
   <li><a href="#引用参考文献" id="toc-引用参考文献" class="nav-link" data-scroll-target="#引用参考文献"><span class="header-section-number">2.2.7</span> 引用・参考文献</a></li>
-  <li><a href="#付録の書き方" id="toc-付録の書き方" class="nav-link" data-scroll-target="#付録の書き方"><span class="header-section-number">2.2.8</span> 付録の書き方</a></li>
-  <li><a href="#レイアウトの変更" id="toc-レイアウトの変更" class="nav-link" data-scroll-target="#レイアウトの変更"><span class="header-section-number">2.2.9</span> レイアウトの変更</a></li>
+  <li><a href="#レイアウトの変更" id="toc-レイアウトの変更" class="nav-link" data-scroll-target="#レイアウトの変更"><span class="header-section-number">2.2.8</span> レイアウトの変更</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -510,9 +510,9 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> typst <span class="at">--version</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quartoの導入方法は<a href="https://quarto.org/docs/get-started/">公式サイト</a>を参照されたい．Linuxの場合は</p>
+<p>Quartoの導入方法は<a href="https://quarto.org/docs/get-started/">公式サイト</a>を参照されたい．Linuxの場合，</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dpkg</span> <span class="at">--print-architecture</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<p>が<code>amd64</code>の場合は<code>quarto-1.11.9-linux-amd64.deb</code>，<code>arm64</code>の場合は<code>quarto-1.11.9-linux-arm64.deb</code>をダウンロードし，ファイルのあるディレクトリで次を実行する．</p>
+<p>の結果に対応する<code>quarto-1.11.9-linux-*.deb</code>をダウンロードし，ファイルのあるディレクトリで次を実行する．</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./quarto-1.11.9-linux-amd64.deb</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># あるいは</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo apt install ./quarto-1.11.9-linux-arm64.deb</span></span>
@@ -520,9 +520,15 @@ window.Quarto = {
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># versionの確認</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> typst <span class="at">--version</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="page-break-after: always;"></div>
 </section>
-<section id="ディレクトリ構成" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="ディレクトリ構成"><span class="header-section-number">2.1.2</span> ディレクトリ構成</h3>
+<section id="本テンプレートの導入" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="本テンプレートの導入"><span class="header-section-number">2.1.2</span> 本テンプレートの導入</h3>
+<p>以下を実行して，必要なファイルを用意する．</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> use template ytseis/quarto-thesis</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ディレクトリ構成" class="level3" data-number="2.1.3">
+<h3 data-number="2.1.3" class="anchored" data-anchor-id="ディレクトリ構成"><span class="header-section-number">2.1.3</span> ディレクトリ構成</h3>
 <p>本テンプレートは<a href="https://quarto.org/">Quarto</a>を用いて，テキストファイルからHTMLやPDF，DOCX形式で学位論文を出力するテンプレートである．ファイルの構成やフォントの設定は<code>_quarto.yml</code>などの<a href="https://yaml.org/">YAML</a>形式のファイルで指定し，本文は<code>chapters/introduction.qmd</code>などの<a href="https://quarto.org/docs/authoring/markdown-basics.html">Quarto Markdown</a>形式のファイルで記述する．本テンプレートの構成を <a href="#tbl-structure" class="quarto-xref">表&nbsp;<span>2.1</span></a> に示す．</p>
 <div id="tbl-structure" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -579,7 +585,7 @@ window.Quarto = {
 <td style="text-align: left;">文献データ（BibTeX形式）</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>_extensions/quarto-thesis/</code></td>
+<td style="text-align: left;"><code>_extensions/ytseis/quarto-thesis/</code></td>
 <td style="text-align: left;">テンプレートの本体</td>
 </tr>
 <tr class="even">
@@ -592,16 +598,15 @@ window.Quarto = {
 </figure>
 </div>
 </section>
-<section id="レンダリング" class="level3" data-number="2.1.3">
-<h3 data-number="2.1.3" class="anchored" data-anchor-id="レンダリング"><span class="header-section-number">2.1.3</span> レンダリング</h3>
+<section id="レンダリング" class="level3" data-number="2.1.4">
+<h3 data-number="2.1.4" class="anchored" data-anchor-id="レンダリング"><span class="header-section-number">2.1.4</span> レンダリング</h3>
 <p>本テンプレートは，HTML，PDF，DOCX形式の出力に対応している．以下のコマンドを実行することで，全形式を一度に出力できる．出力は<code>_book/</code>に<code>index.html</code>，<code>thesis.pdf</code>，<code>thesis.docx</code>として生成される．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>render</code>に<code>--to</code>オプションを使用することで，出力形式を指定できる．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-html</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-typst</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-docx</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-html</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-typst</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> quarto-thesis-docx</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>quarto preview</code>を使用すると，HTML形式でのリアルタイムプレビューが可能である．HTMLでは，<code>/</code>キーを押すことで文書内での検索が可能である．また，左上のボタンからPDFおよびDOCXのダウンロードと，HTMLでのライトモードとダークモードの切り替えが可能である．</p>
-<div style="page-break-after: always;"></div>
 </section>
 </section>
 <section id="執筆の方法" class="level2" data-number="2.2">
@@ -669,7 +674,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>thesis-type-ja</code>，<code>thesis-type-en</code></td>
-<td style="text-align: left;">学位論文の種類．<code>ja</code>では和文のみ，<code>enja</code>と<code>enen</code>では英文と和文を表示する．</td>
+<td style="text-align: left;">学位論文の種類．<code>ja</code>，<code>enja</code>，<code>enen</code>から選ぶ．</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>title-ja</code>，<code>title-en</code></td>
@@ -685,11 +690,11 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>committee-ja</code></td>
-<td style="text-align: left;">和文の審査委員名簿．委員ごとに<code>family</code>（姓），<code>given</code>（名），<code>position</code>（職位）を指定する．</td>
+<td style="text-align: left;">和文の審査委員名簿．</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>committee-en</code></td>
-<td style="text-align: left;">英文の審査委員名簿．委員ごとに<code>name</code>（氏名）と<code>position</code>（職位）を指定する．</td>
+<td style="text-align: left;">英文の審査委員名簿．</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>year-ja</code>，<code>year-en</code></td>
@@ -700,7 +705,7 @@ window.Quarto = {
 </div>
 </figure>
 </div>
-<p>審査委員は表示順に記入する．主査や所属大学などを添える場合は，各委員の<code>misc</code>に記入すると括弧付きで表示される．PDF出力の配置を調整する場合は，<code>_extensions/quarto-thesis/typst/preview-inside-cover.typ</code>をプレビューしながら，同じディレクトリの<code>inside-cover.typ</code>を編集するとよい．各形式に共通する名簿の配置は<code>committee-roster</code>で指定する．Wordの配置は<code>_extensions/quarto-thesis/docx/layout.py</code>の<code>insert_cover</code>で指定する．</p>
+<p>審査委員は表示順に記入する．主査や所属大学などを添える場合は，各委員の<code>misc</code>に記入すると括弧付きで表示される．PDF出力の配置を調整する場合は，<code>_extensions/ytseis/quarto-thesis/typst/preview-inside-cover.typ</code>をプレビューしながら，同じディレクトリの<code>inside-cover.typ</code>を編集するとよい．各形式に共通する名簿の配置は<code>committee-roster</code>で指定する．Wordの配置は<code>_extensions/ytseis/quarto-thesis/docx/layout.py</code>の<code>insert_cover</code>で指定する．</p>
 <div id="fig-inside-covers" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-inside-covers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -791,7 +796,7 @@ window.Quarto = {
 <section id="図の挿入" class="level3" data-number="2.2.3">
 <h3 data-number="2.2.3" class="anchored" data-anchor-id="図の挿入"><span class="header-section-number">2.2.3</span> 図の挿入</h3>
 <p>図の挿入方法は<a href="https://quarto.org/docs/authoring/figures.html" class="uri">https://quarto.org/docs/authoring/figures.html</a>にまとめられている． 1枚の図を挿入する例を <a href="#fig-png" class="quarto-xref">図&nbsp;<span>2.2</span></a> に，2枚の図を2列で並べて挿入する例を <a href="#fig-2col" class="quarto-xref">図&nbsp;<span>2.3</span></a> に示す． 2列の場合，<a href="#fig-svg" class="quarto-xref">図&nbsp;<span>2.3 (a)</span></a> と <a href="#fig-pdf" class="quarto-xref">図&nbsp;<span>2.3 (b)</span></a> のように，それぞれにキャプションを入れたり，両者をまとめて1つのキャプションを入れたりできる．キャプションの揃え方と幅は<code>_quarto.yml</code>の<code>caption:</code>から指定できる．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="al">![PNG形式の図の挿入例。](../figures/png.png)</span>{#fig-png width=80%}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="al">![PNG形式の図の挿入例。](../figures/png.png)</span>{#fig-png width=80%}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fig-png" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-png-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -802,16 +807,15 @@ window.Quarto = {
 </figcaption>
 </figure>
 </div>
-<div style="page-break-after: always;"></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>::: {#fig-2col layout-ncol=2}</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="al">![SVG形式の図。](../figures/svg.svg)</span>{#fig-svg width=80%}</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="al">![PDF形式の図。](../figures/pdf.pdf)</span>{#fig-pdf width=80%}</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>SVG形式の図とPDF形式の図を、2列で並べて表示する例。</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>::: {#fig-2col layout-ncol=2}</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="al">![SVG形式の図。](../figures/svg.svg)</span>{#fig-svg width=80%}</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="al">![PDF形式の図。](../figures/pdf.pdf)</span>{#fig-pdf width=80%}</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>SVG形式の図とPDF形式の図を、2列で並べて表示する例。</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fig-2col" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-2col-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -851,11 +855,11 @@ window.Quarto = {
 <section id="表の挿入" class="level3" data-number="2.2.4">
 <h3 data-number="2.2.4" class="anchored" data-anchor-id="表の挿入"><span class="header-section-number">2.2.4</span> 表の挿入</h3>
 <p>表の挿入方法は<a href="https://quarto.org/docs/authoring/tables.html" class="uri">https://quarto.org/docs/authoring/tables.html</a>にまとめられている．Markdown記法の表の例を <a href="#tbl-markdown-table" class="quarto-xref">表&nbsp;<span>2.5</span></a> に，List Tableの例を <a href="#tbl-list-table" class="quarto-xref">表&nbsp;<span>2.6</span></a> に示す．キャプションの揃え方と幅は<code>_quarto.yml</code>の<code>caption:</code>から指定できる．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Left <span class="pp">|</span> Center <span class="pp">|</span> Right <span class="pp">|</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----|:------:|------:|</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> left <span class="pp">|</span> center <span class="pp">|</span> right <span class="pp">|</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>: Markdown記法の表の例。 {#tbl-markdown-table}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Left <span class="pp">|</span> Center <span class="pp">|</span> Right <span class="pp">|</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----|:------:|------:|</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> left <span class="pp">|</span> center <span class="pp">|</span> right <span class="pp">|</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>: Markdown記法の表の例。 {#tbl-markdown-table}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-markdown-table" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-markdown-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -881,20 +885,19 @@ window.Quarto = {
 </div>
 </figure>
 </div>
-<div style="page-break-after: always;"></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>::: {.list-table aligns="r,c,l"}</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>- Right</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Center</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Left</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>- right</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>center</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>left</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>List Tableの例。 {#tbl-list-table}</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>::: {.list-table aligns="r,c,l"}</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>- Right</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Center</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Left</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>- right</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>center</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>left</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>List Tableの例。 {#tbl-list-table}</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-list-table" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-list-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -921,59 +924,59 @@ window.Quarto = {
 </figure>
 </div>
 <p>体裁を細かく調整する場合は，直接Typst記法で表を作成することもできる．この場合，HTMLとDOCXでは出力されない．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=typst}</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="in">#figure(</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="in">    table(</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="in">      columns: (5em, 10em, 1fr),</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="in">      stroke: (0.75pt+red),</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="in">      align: (left, center, right),</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="in">      [Left], [Center], [Right],</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="in">      [left], table.cell(colspan: 2)[center+right]</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="in">    kind: "quarto-float-tbl",</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="in">    supplement: [表],</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="in">    caption: figure.caption(position: top)[Typst記法で作成した表の例。],</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="in">) &lt;tbl-typst-table&gt;</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=typst}</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="in">#figure(</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="in">    table(</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="in">      columns: (5em, 10em, 1fr),</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="in">      stroke: (0.75pt+red),</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="in">      align: (left, center, right),</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="in">      [Left], [Center], [Right],</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="in">      [left], table.cell(colspan: 2)[center+right]</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="in">    kind: "quarto-float-tbl",</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="in">    supplement: [表],</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="in">    caption: figure.caption(position: top)[Typst記法で作成した表の例。],</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="in">) &lt;tbl-typst-table&gt;</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="数式とコードリンクの挿入" class="level3" data-number="2.2.5">
 <h3 data-number="2.2.5" class="anchored" data-anchor-id="数式とコードリンクの挿入"><span class="header-section-number">2.2.5</span> 数式とコード，リンクの挿入</h3>
 <p>数式はLaTeX記法またはTypst記法で書ける．どちらの記法でも，<code>$</code>で囲むとインライン数式になり，<code>$$</code>で囲むとブロック数式になる．ブロック数式は，<code>{#eq-label}</code>のようにラベルを付けることで，<code>@eq-label</code>で参照できる．</p>
 <section id="latex記法" class="level4" data-number="2.2.5.1">
 <h4 data-number="2.2.5.1" class="anchored" data-anchor-id="latex記法"><span class="header-section-number">2.2.5.1</span> LaTeX記法</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>関数 $f(x) = e^{-x^2}$ の全実数上での積分は</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = \sqrt{\pi}</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>$$ {#eq-label-latex}</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>となる。</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>関数 $f(x) = e^{-x^2}$ の全実数上での積分は</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = \sqrt{\pi}</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>$$ {#eq-label-latex}</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>となる。</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p>関数 <span class="math inline">\(f(x) = e^{-x^2}\)</span> の全実数上での積分は <span id="eq-label-latex"><span class="math display">\[
 \int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = \sqrt{\pi}
 \tag{2.1}\]</span></span> となる．</p>
 </section>
 <section id="typst記法" class="level4" data-number="2.2.5.2">
 <h4 data-number="2.2.5.2" class="anchored" data-anchor-id="typst記法"><span class="header-section-number">2.2.5.2</span> Typst記法</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>関数 $f(x) = e^(-x^2)$ の全実数上での積分は</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>integral_(-infinity)^infinity f(x) dif x = sqrt(pi)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>$$ {#eq-label-typst}</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>となる。</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>関数 $f(x) = e^(-x^2)$ の全実数上での積分は</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>integral_(-infinity)^infinity f(x) dif x = sqrt(pi)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>$$ {#eq-label-typst}</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>となる。</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Typstを使用したい場合は<a href="https://github.com/mcanouil/quarto-typst-render">quarto-typst-render</a>を導入し，<code>_quarto.yml</code>の以下の設定を有効にする．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add mcanouil/quarto-typst-render@0.23.0</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quarto-thesis-typst</span><span class="kw">:</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">filters</span><span class="kw">:</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> typst-render</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">extensions</span><span class="kw">:</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">typst-render</span><span class="kw">:</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">math</span><span class="kw">:</span><span class="at"> typst</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">thesis-typst-math</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> add mcanouil/quarto-typst-render@0.23.0</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quarto-thesis-typst</span><span class="kw">:</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">filters</span><span class="kw">:</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> typst-render</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">extensions</span><span class="kw">:</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">typst-render</span><span class="kw">:</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">math</span><span class="kw">:</span><span class="at"> typst</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">thesis-typst-math</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="コードとリンク" class="level4" data-number="2.2.5.3">
 <h4 data-number="2.2.5.3" class="anchored" data-anchor-id="コードとリンク"><span class="header-section-number">2.2.5.3</span> コードとリンク</h4>
 <p>コードの記法は<a href="https://quarto.org/docs/output-formats/html-code.html" class="uri">https://quarto.org/docs/output-formats/html-code.html</a>にまとめられている．コードも同様に，インラインコードは<code>code</code>のように，バッククォートで囲み，コードブロックは，以下のように記述する．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, world!"</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, world!"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p>リンクは<code>[text](url)</code>のように記述することで作成できる．URLは<code>&lt;url&gt;</code>としてもよい．</p>
 </section>
 </section>
@@ -1027,7 +1030,7 @@ window.Quarto = {
 <tr class="header">
 <th style="text-align: left;">コード</th>
 <th style="text-align: left;">デフォルト</th>
-<th style="text-align: left;">AGU形式</th>
+<th style="text-align: left;">AGU形式（リンクなし）</th>
 </tr>
 </thead>
 <tbody>
@@ -1057,20 +1060,16 @@ window.Quarto = {
 </figure>
 </div>
 <p><a href="#tbl-citation" class="quarto-xref">表&nbsp;<span>2.8</span></a> のデフォルトのように，本文の言語（<code>_quarto.yml</code>の<code>lang</code>）が<code>ja</code>の場合，“Author et al.”が「Author ほか」，“Author &amp; Buthor”が「Author と Buthor」と出力されることがある．この問題は，cslファイルに以下を追加することで解決できる．</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">locale</span> <span class="ot">xml:lang=</span><span class="st">"ja"</span>&gt;</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">terms</span>&gt;</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">term</span> <span class="ot">name=</span><span class="st">"and"</span>&gt;<span class="dv">&amp;amp;</span>&lt;/<span class="kw">term</span>&gt;</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">term</span> <span class="ot">name=</span><span class="st">"et-al"</span>&gt;et al.&lt;/<span class="kw">term</span>&gt;</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">terms</span>&gt;</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">locale</span>&gt;</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">locale</span> <span class="ot">xml:lang=</span><span class="st">"ja"</span>&gt;</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">terms</span>&gt;</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">term</span> <span class="ot">name=</span><span class="st">"and"</span>&gt;<span class="dv">&amp;amp;</span>&lt;/<span class="kw">term</span>&gt;</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">term</span> <span class="ot">name=</span><span class="st">"et-al"</span>&gt;et al.&lt;/<span class="kw">term</span>&gt;</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">terms</span>&gt;</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">locale</span>&gt;</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="付録の書き方" class="level3" data-number="2.2.8">
-<h3 data-number="2.2.8" class="anchored" data-anchor-id="付録の書き方"><span class="header-section-number">2.2.8</span> 付録の書き方</h3>
-<p>付録は<code>_quarto.yml</code>の<code>book: appendices:</code>に<code>.qmd</code>ファイルを追加することで出力できる．</p>
-</section>
-<section id="レイアウトの変更" class="level3" data-number="2.2.9">
-<h3 data-number="2.2.9" class="anchored" data-anchor-id="レイアウトの変更"><span class="header-section-number">2.2.9</span> レイアウトの変更</h3>
-<p>PDFのレイアウトは<code>_extensions/quarto-thesis/typst/</code>にあるTypstファイルで指定されている．VSCodeなどで<code>preview-template-ja.typ</code>などのプレビューを確認しながら，他の<code>.typ</code>ファイルを編集することで，レイアウトを変更できる．DOCXのレイアウトは<code>_extensions/quarto-thesis/docx/</code>にあるファイルで指定されている．</p>
+<section id="レイアウトの変更" class="level3" data-number="2.2.8">
+<h3 data-number="2.2.8" class="anchored" data-anchor-id="レイアウトの変更"><span class="header-section-number">2.2.8</span> レイアウトの変更</h3>
+<p>PDFのレイアウトは<code>_extensions/ytseis/quarto-thesis/typst/</code>にあるTypstファイルで指定されている．VSCodeなどで<code>preview-template-ja.typ</code>などのプレビューを確認しながら，他の<code>.typ</code>ファイルを編集することで，レイアウトを変更できる．DOCXのレイアウトは<code>_extensions/ytseis/quarto-thesis/docx/</code>にあるファイルで指定されている．</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
