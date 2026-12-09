@@ -6,6 +6,8 @@ contributes:
   formats:
     typst:
       filters:
+        - path: filters/typst-source-math.lua
+          at: pre-quarto
         - filters/remove-softbreaks.lua
         - path: filters/caption-layout.lua
           at: pre-render

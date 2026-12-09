@@ -432,6 +432,14 @@ format:
 thesis-typst-math: true
 ```
 
+数式で使うマクロなど、Typstの関数の定義は、`thesis-typst-preamble`にTypstファイルを指定して読み込める。
+`preamble.typ`には例として、ベクトルを太字にする`vb`関数を定義している。
+PDFではヘッダーへ挿入し、HTML・Wordでは`thesis-typst-math: true`による数式変換時に使用する。
+
+```yaml
+thesis-typst-preamble: preamble.typ
+```
+
 #### コードとリンク
 
 コードの記法は<https://quarto.org/docs/output-formats/html-code.html>にまとめられている。
