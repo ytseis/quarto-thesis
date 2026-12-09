@@ -207,6 +207,30 @@ Wordの配置は`_extensions/ytseis/quarto-thesis/docx/layout.py`の`insert_cove
 
 :::
 
+### PDFの和欧混植
+
+フォントサイズを指定する際、和文と欧文で見た目のサイズが異なることがある。
+和文フォントに含まれる従属欧文を使用する場合は見た目に違和感がないが、和文フォントと欧文フォントを別に指定する場合は欧文フォントのサイズを個別に調整したいことがある。
+本テンプレートでは、`_quarto.yml`の`format.quarto-thesis-typst.font-scale`に倍率を指定することで、和文と欧文の文字サイズを調整できる。
+`main`は本文、`heading`は見出しに対応し、それぞれ`ja`（和文）と`en`（欧文）を指定できる。
+省略した倍率は`100%`になる。
+
+```yaml
+format:
+  quarto-thesis-typst:
+    fonts:
+      main:
+        ja: Noto Serif JP
+        en: New Computer Modern
+    font-size:
+      main: 11pt
+    font-scale:
+      main:
+        en: 109%
+      heading:
+        en: 109%
+```
+
 ### 本文の書き方
 
 本文はMarkdown記法で`.qmd`ファイルに記述する。

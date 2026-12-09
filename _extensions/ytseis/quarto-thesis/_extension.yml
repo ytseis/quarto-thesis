@@ -43,6 +43,13 @@ contributes:
         title: 20pt # chapter title
         section: 16pt
         subsection: 14pt
+      font-scale:
+        main:
+          ja: 100% # Japanese body text
+          en: 100% # Western body text
+        heading:
+          ja: 100% # Japanese heading text
+          en: 100% # Western heading text
       # table of contents
       toc: true
       toc-depth: 3

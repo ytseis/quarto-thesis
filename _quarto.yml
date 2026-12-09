@@ -13,7 +13,22 @@ format:
     crossref:
       title-delim: "."
   quarto-thesis-typst: default
-  # Typst記法を使う場合は、上の行を次の設定に置き換える。
+  # 和欧混植でサイズを調整する場合は、defaultの代わりに以下を有効にする。
+  # quarto-thesis-typst:
+  #   font-size:
+  #     main: 11pt
+  #   font-scale:
+  #     main:
+  #       # ja: 100%
+  #       en: 105% # 11pt * 105% = 11.55pt
+  #     heading:
+  #       # ja: 100%
+  #       en: 105% # 11pt * 105% = 11.55pt
+  #   fonts:
+  #     main:
+  #       ja: Noto Serif JP
+  #       en: New Computer Modern
+  # 数式の記述にTypst記法を使う場合は、defaultの代わりに以下を有効にする。
   # quarto-thesis-typst:
   #   filters:
   #     - typst-render
