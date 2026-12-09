@@ -22,9 +22,11 @@ PDFはTypstで組版される。
 
 Quartoの導入方法は[公式サイト](https://quarto.org/docs/get-started/)を参照されたい。
 Linuxの場合は
+
 ```sh
 dpkg --print-architecture
 ```
+
 が`amd64`の場合は`quarto-1.11.9-linux-amd64.deb`、`arm64`の場合は`quarto-1.11.9-linux-arm64.deb`をダウンロードし、ファイルのあるディレクトリで次を実行する。
 
 ```sh
@@ -85,7 +87,7 @@ thesis-typst-preamble: preamble.typ
 
 ## ライセンス
 
-本テンプレート（`quarto-thesis`）の自作部分は [MIT ライセンス](https://ytseis.github.io/quarto-thesis/LICENSE-MIT.txt) で公開する。
+本テンプレート（`quarto-thesis`）の自作部分は[MIT ライセンス](https://ytseis.github.io/quarto-thesis/LICENSE-MIT.txt)で公開する。
 同梱する第三者の素材には、それぞれのライセンスが適用される。
 
 `_extensions/ytseis/quarto-thesis/docx/reference.docx`はPandocの既定の参照文書を改変したものである。

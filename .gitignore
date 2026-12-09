@@ -1,4 +1,4 @@
 /.quarto/
 **/*.quarto_ipynb
 /typst/
-_extensions/ytseis/quarto-thesis/typst/*
+_extensions/ytseis/quarto-thesis/typst/*.pdf
