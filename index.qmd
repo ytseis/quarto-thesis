@@ -9,6 +9,22 @@ PDFはTypstで組版される。
   - [PDF](https://ytseis.github.io/quarto-thesis/thesis.pdf)
   - [DOCX](https://ytseis.github.io/quarto-thesis/thesis.docx)（ダウンロードされます）
 
+## 更新履歴
+
+### 2026-12-09 (v0.2.0)
+
+- PDFの和文と欧文の文字サイズを個別に調整できる`font-scale`を追加。 
+- Typst用のpreambleを追加。
+
+### 2026-12-07
+
+- `quarto use template ytseis/quarto-thesis`による導入に対応。
+- 英文中心の中表紙（`enen`）で、論文種別の和文併記を削除。
+
+### 2026-12-05 (v0.1.0)
+
+- テンプレートを作成。
+
 ## 環境
 
 - Ubuntu 24.04.5 LTS
