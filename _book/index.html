@@ -404,6 +404,12 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
   <ul>
   <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">quarto-thesis</a>
   <ul class="collapse">
+  <li><a href="#更新履歴" id="toc-更新履歴" class="nav-link" data-scroll-target="#更新履歴">更新履歴</a>
+  <ul class="collapse">
+  <li><a href="#v0.2.0" id="toc-v0.2.0" class="nav-link" data-scroll-target="#v0.2.0">2026-12-09 (v0.2.0)</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">2026-12-07</a></li>
+  <li><a href="#v0.1.0" id="toc-v0.1.0" class="nav-link" data-scroll-target="#v0.1.0">2026-12-05 (v0.1.0)</a></li>
+  </ul></li>
   <li><a href="#環境" id="toc-環境" class="nav-link" data-scroll-target="#環境">環境</a></li>
   <li><a href="#使い方" id="toc-使い方" class="nav-link" data-scroll-target="#使い方">使い方</a>
   <ul class="collapse">
@@ -434,6 +440,29 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 <li><a href="https://ytseis.github.io/quarto-thesis/thesis.docx">DOCX</a>（ダウンロードされます）</li>
 </ul></li>
 </ul>
+<section id="更新履歴" class="level2">
+<h2 class="anchored" data-anchor-id="更新履歴">更新履歴</h2>
+<section id="v0.2.0" class="level3">
+<h3 class="anchored" data-anchor-id="v0.2.0">2026-12-09 (v0.2.0)</h3>
+<ul>
+<li>PDFの和文と欧文の文字サイズを個別に調整できる<code>font-scale</code>を追加．</li>
+<li>Typst用のpreambleを追加．</li>
+</ul>
+</section>
+<section id="section" class="level3">
+<h3 class="anchored" data-anchor-id="section">2026-12-07</h3>
+<ul>
+<li><code>quarto use template ytseis/quarto-thesis</code>による導入に対応．</li>
+<li>英文中心の中表紙（<code>enen</code>）で，論文種別の和文併記を削除．</li>
+</ul>
+</section>
+<section id="v0.1.0" class="level3">
+<h3 class="anchored" data-anchor-id="v0.1.0">2026-12-05 (v0.1.0)</h3>
+<ul>
+<li>テンプレートを作成．</li>
+</ul>
+</section>
+</section>
 <section id="環境" class="level2">
 <h2 class="anchored" data-anchor-id="環境">環境</h2>
 <ul>
@@ -477,11 +506,13 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">typst-render</span><span class="kw">:</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">math</span><span class="kw">:</span><span class="at"> typst</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">thesis-typst-math</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<p>数式で使うマクロなど，Typstの関数の定義は，<code>thesis-typst-preamble</code>にTypstファイルを指定して読み込める． <code>preamble.typ</code>には例として，ベクトルを太字にする<code>vb</code>関数を定義している．PDFではヘッダーへ挿入し，HTML・Wordでは<code>thesis-typst-math: true</code>による数式変換時に使用する．</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">thesis-typst-preamble</span><span class="kw">:</span><span class="at"> preamble.typ</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="ライセンス" class="level2">
 <h2 class="anchored" data-anchor-id="ライセンス">ライセンス</h2>
-<p>本テンプレート（<code>quarto-thesis</code>）の自作部分は <a href="https://ytseis.github.io/quarto-thesis/LICENSE-MIT.txt">MIT ライセンス</a> で公開する．同梱する第三者の素材には，それぞれのライセンスが適用される．</p>
+<p>本テンプレート（<code>quarto-thesis</code>）の自作部分は<a href="https://ytseis.github.io/quarto-thesis/LICENSE-MIT.txt">MIT ライセンス</a>で公開する．同梱する第三者の素材には，それぞれのライセンスが適用される．</p>
 <p><code>_extensions/ytseis/quarto-thesis/docx/reference.docx</code>はPandocの既定の参照文書を改変したものである．この参照文書と，サンプル<code>_book/thesis.docx</code>に含まれるPandoc由来の部分は，GPL v2以降で配布する．</p>
 <ul>
 <li><a href="https://ytseis.github.io/quarto-thesis/DOCX-NOTICE.txt">著作権表示・改変内容</a></li>
