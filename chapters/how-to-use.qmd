@@ -48,6 +48,13 @@ quarto typst --version
 quarto use template ytseis/quarto-thesis
 ```
 
+本テンプレートをアップデートする場合は、以下を実行することで、`_extensions/ytseis/quarto-thesis`の内容を更新できる。
+`_quarto.yml`などの変更は、必要に応じて手動で反映する。
+
+```sh
+quarto update extension ytseis/quarto-thesis
+```
+
 ### ディレクトリ構成
 
 本テンプレートは[Quarto](https://quarto.org/)を用いて、テキストファイルからHTMLやPDF、DOCX形式で学位論文を出力するテンプレートである。

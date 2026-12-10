@@ -508,6 +508,8 @@ figcaption.quarto-float-tbl, figcaption.quarto-subfloat-tbl, table > caption { t
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">thesis-typst-math</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p>数式で使うマクロなど，Typstの関数の定義は，<code>thesis-typst-preamble</code>にTypstファイルを指定して読み込める． <code>preamble.typ</code>には例として，ベクトルを太字にする<code>vb</code>関数を定義している．PDFではヘッダーへ挿入し，HTML・Wordでは<code>thesis-typst-math: true</code>による数式変換時に使用する．</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">thesis-typst-preamble</span><span class="kw">:</span><span class="at"> preamble.typ</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<p>本テンプレートをアップデートする場合は，以下を実行することで，<code>_extensions/ytseis/quarto-thesis</code>の内容を更新できる． <code>_quarto.yml</code>などの変更は，必要に応じて手動で反映する．</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> update extension ytseis/quarto-thesis</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="ライセンス" class="level2">

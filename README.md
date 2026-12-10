@@ -12,7 +12,7 @@ PDFはTypstで組版される。
 
 ### 2026-12-09 (v0.2.0)
 
-- PDFの和文と欧文の文字サイズを個別に調整できる`font-scale`を追加。 
+- PDFの和文と欧文の文字サイズを個別に調整できる`font-scale`を追加。
 - Typst用のpreambleを追加。
 
 ### 2026-12-07
@@ -98,6 +98,13 @@ PDFではヘッダーへ挿入し、HTML・Wordでは`thesis-typst-math: true`�
 
 ```yaml
 thesis-typst-preamble: preamble.typ
+```
+
+本テンプレートをアップデートする場合は、以下を実行することで、`_extensions/ytseis/quarto-thesis`の内容を更新できる。
+`_quarto.yml`などの変更は、必要に応じて手動で反映する。
+
+```sh
+quarto update extension ytseis/quarto-thesis
 ```
 
 ## ライセンス
