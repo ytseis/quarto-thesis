@@ -13,22 +13,28 @@ format:
     crossref:
       title-delim: "."
   quarto-thesis-typst: default
-  # 和欧混植でサイズを調整する場合は、defaultの代わりに以下を有効にする。
+  # フォントを変更する場合は、defaultの代わりに以下を有効にする。
   # quarto-thesis-typst:
+  #   fonts:
+  #     main: # 本文のフォント
+  #       ja: Noto Serif JP
+  #       en: New Computer Modern
+  #     heading: # 見出しのフォント
+  #       ja: Noto Sans JP
+  #       en: New Computer Modern
   #   font-size:
   #     main: 11pt
+  # 和欧混植でサイズを調整する場合は、defaultの代わりに以下を有効にする。
+  # quarto-thesis-typst:
   #   font-scale:
   #     main:
   #       # ja: 100%
-  #       en: 105% # 11pt * 105% = 11.55pt
+  #       en: 109%
   #     heading:
   #       # ja: 100%
-  #       en: 105% # 11pt * 105% = 11.55pt
-  #   fonts:
-  #     main:
-  #       ja: Noto Serif JP
-  #       en: New Computer Modern
+  #       en: 109%
   # 数式の記述にTypst記法を使う場合は、defaultの代わりに以下を有効にする。
+  # ---- Typst数式ここから -----
   # quarto-thesis-typst:
   #   filters:
   #     - typst-render
@@ -36,6 +42,7 @@ format:
   #     typst-render:
   #       math: typst
 # thesis-typst-math: true
+#   ---- Typst数式ここまで -----
 
 metadata-files:
   - _metadata.yml
@@ -60,14 +67,6 @@ bibliography: references.bib
 # csl: american-geophysical-union.csl
 link-citations: true # 引用のハイパーリンクの有無
 link: blue # PDFのハイパーリンクの色。色が不要な場合は`black`を指定する。
-
-fonts:
-  main: # 本文のフォント
-    ja: Noto Serif JP
-    en: Noto Serif JP
-  heading: # 見出しのフォント
-    ja: Noto Sans JP
-    en: Noto Sans JP
 
 caption:
   figure:
