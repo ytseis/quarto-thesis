@@ -14,7 +14,7 @@
     "href": "index.html#更新履歴",
     "title": "quarto-thesis",
     "section": "更新履歴",
-    "text": "更新履歴\n\n2026-12-09 (v0.2.0)\n\nPDFの和文と欧文の文字サイズを個別に調整できるfont-scaleを追加．\nTypst用のpreambleを追加．\n\n\n\n2026-12-07\n\nquarto use template ytseis/quarto-thesisによる導入に対応．\n英文中心の中表紙（enen）で，論文種別の和文併記を削除．\n\n\n\n2026-12-05 (v0.1.0)\n\nテンプレートを作成．",
+    "text": "更新履歴\n\n2026-12-10 (v0.2.2)\n\nquarto update extensionによる拡張の更新方法を追加．\n\n\n\n2026-12-10 (v0.2.1)\n\n_quarto.ymlを更新．\n\n\n\n2026-12-09 (v0.2.0)\n\nPDFの和文と欧文の文字サイズを個別に調整できるfont-scaleを追加．\nTypst用のpreambleを追加．\n\n\n\n2026-12-07\n\nquarto use template ytseis/quarto-thesisによる導入に対応．\n英文中心の中表紙（enen）で，論文種別の和文併記を削除．\n\n\n\n2026-12-05 (v0.1.0)\n\nテンプレートを作成．",
     "crumbs": [
       "quarto-thesis"
     ]
